@@ -26,3 +26,6 @@ git show archive/cc-nqe-p1-p4.8:artifacts/cc_nqe_p4_8/P4_8_FINAL_REPORT.md
 - 판정 문구는 원본의 sealed verdict를 그대로 인용한다 (의역 금지).
 - 원본 경로와 commit hash를 반드시 표기한다.
 - 미작성 문서는 아래 스텁 상태로 두고 `SUMMARY_STUB` 마커를 유지한다.
+
+참고: P4.5–P4.8의 판정 리포트/verdict JSON은 anchor 증거로 `governance/`가 요구하므로
+main에도 유지된다 (`artifacts/cc_nqe_p4_*/`). 나머지 원본 전체는 archive 브랜치에 있다.
