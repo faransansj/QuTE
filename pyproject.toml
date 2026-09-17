@@ -3,7 +3,7 @@ name = "cc-nqe"
 version = "0.1.0"
 description = "Controlled 4-qubit context-conditioned neural emulator feasibility experiment"
 requires-python = ">=3.12"
-dependencies = ["numpy>=2.0", "torch==2.10.0", "triton-xpu==3.6.0", "psutil>=6", "threadpoolctl>=3.6"]
+dependencies = ["numpy>=2.0", "scikit-learn>=1.5", "torch==2.10.0", "triton-xpu==3.6.0", "psutil>=6", "threadpoolctl>=3.6"]
 
 [project.optional-dependencies]
 profiling = ["qiskit-aer>=0.17", "scipy>=1.14", "matplotlib>=3.9"]

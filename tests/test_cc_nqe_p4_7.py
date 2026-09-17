@@ -10,6 +10,7 @@ import torch
 from cc_nqe import DIM, Gate, circuit_unitary, generate_state
 from cc_nqe_p4_5 import _tensorize_circuit, parameter_count
 from cc_nqe_p4_6 import CheckpointSelector, process_fidelity, raw_unitarity_error
+from tests.conftest import accel, accel_sync
 from cc_nqe_p4_7 import (
     ANCHOR_COMMIT, ANCHOR_FILES, CONFIRM_SCHEMA, ROOT, SCHEMA, VARIANTS,
     RecursiveOperatorModel, aggregate_confirmatory, assert_validation_split,
@@ -309,12 +310,13 @@ def test_confirmatory_status_schema_and_sealed_zero(tmp_path, monkeypatch):
     assert value["state"] == "COMPLETED" and value["step"] == 10000
 
 
-@pytest.mark.skipif(not torch.xpu.is_available(), reason="native XPU unavailable")
-def test_xpu_native_cayley_forward_backward_no_cpu_fallback():
-    model = RecursiveOperatorModel(width=24).to("xpu:0")
-    args = tuple(value.to("xpu:0") for value in circuit_batch([[Gate("H", (0,)), Gate("CNOT", (0, 1))]], 2))
+@pytest.mark.skipif(accel() is None, reason="no accelerator (XPU/CUDA) available")
+def test_accelerator_native_cayley_forward_backward_no_cpu_fallback():
+    dev = accel()
+    model = RecursiveOperatorModel(width=24).to(dev)
+    args = tuple(value.to(dev) for value in circuit_batch([[Gate("H", (0,)), Gate("CNOT", (0, 1))]], 2))
     operator = model(*args)
-    loss = raw_unitarity_error(operator).mean() + (1 - process_fidelity(operator, torch.eye(DIM, dtype=operator.dtype, device="xpu:0")[None])).mean()
-    loss.backward(); torch.xpu.synchronize()
-    assert operator.device.type == "xpu" and raw_unitarity_error(operator).max() < 1e-4
+    loss = raw_unitarity_error(operator).mean() + (1 - process_fidelity(operator, torch.eye(DIM, dtype=operator.dtype, device=dev)[None])).mean()
+    loss.backward(); accel_sync(dev)
+    assert operator.device.type == torch.device(dev).type and raw_unitarity_error(operator).max() < 1e-4
     assert all(p.grad is None or torch.isfinite(p.grad).all() for p in model.parameters())

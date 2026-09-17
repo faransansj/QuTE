@@ -9,6 +9,7 @@ import torch
 
 from cc_nqe import Gate, circuit_unitary, generate_circuit, generate_state
 from run_p4_5 import _smoke_gate_checks
+from tests.conftest import accel, accel_sync
 from cc_nqe_p4_5 import (CircuitDataset, DIM, Progress, ScaledCCNQE, ShardedDataset,
                          apply_operator, atomic_json, audit_dataset, composition_fidelity,
                          config_hash, generate_dataset, load_checkpoint, operator_fidelity,
@@ -158,9 +159,9 @@ def test_xpu_preflight_is_real_or_explicitly_blocked(tmp_path,monkeypatch):
         assert all(result["checks"].values()) and result["model_device"].startswith("xpu") and result["batch_device"].startswith("xpu") and result["loss_device"].startswith("xpu")
 
 
-@pytest.mark.skipif(not torch.xpu.is_available(),reason="native XPU unavailable")
-def test_xpu_backward_optimizer_and_cpu_parity():
-    torch.manual_seed(3); cpu=ScaledCCNQE("60k"); xpu=ScaledCCNQE("60k").to("xpu"); xpu.load_state_dict(cpu.state_dict()); args=_inputs(); xargs=tuple(x.to("xpu") for x in args); target=torch.randn(1,32,device="xpu"); opt=torch.optim.Adam(xpu.parameters(),1e-4); out=xpu(*xargs[:4],xargs[4]); loss=(1-state_fidelity(out,target)).mean(); loss.backward(); opt.step(); torch.xpu.synchronize()
-    assert out.device.type==loss.device.type=="xpu" and torch.isfinite(loss)
+@pytest.mark.skipif(accel() is None, reason="no accelerator (XPU/CUDA) available")
+def test_accelerator_backward_optimizer_and_cpu_parity():
+    torch.manual_seed(3); dev=accel(); cpu=ScaledCCNQE("60k"); xpu=ScaledCCNQE("60k").to(dev); xpu.load_state_dict(cpu.state_dict()); args=_inputs(); xargs=tuple(x.to(dev) for x in args); target=torch.randn(1,32,device=dev); opt=torch.optim.Adam(xpu.parameters(),1e-4); out=xpu(*xargs[:4],xargs[4]); loss=(1-state_fidelity(out,target)).mean(); loss.backward(); opt.step(); accel_sync(dev)
+    assert out.device.type==loss.device.type==torch.device(dev).type and torch.isfinite(loss)
     xpu.load_state_dict(cpu.state_dict()); cpu.eval(); xpu.eval()
     with torch.no_grad(): assert torch.allclose(cpu(*args[:4],args[4]),xpu(*xargs[:4],xargs[4]).cpu(),atol=2e-4,rtol=2e-4)

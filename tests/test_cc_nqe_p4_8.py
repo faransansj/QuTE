@@ -3,8 +3,10 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+import torch
 
 import cc_nqe_p4_8 as p48
+from tests.conftest import accel
 
 
 def test_p47_anchor_and_candidate_role_freeze():
@@ -100,6 +102,7 @@ def test_atomic_write_replaces_complete_file(tmp_path):
     assert not list(tmp_path.glob("*.tmp"))
 
 
+@pytest.mark.skipif(not (hasattr(torch, "xpu") and torch.xpu.is_available()), reason="sealed P4.8 preflight is XPU-native by protocol; runs on the XPU workstation")
 def test_xpu_native_inference_has_no_cpu_fallback():
     result = p48.xpu_preflight()
     assert result == {"status": "PASS", "device": "xpu:0", "native_cayley": True, "cpu_fallback": False}
