@@ -50,4 +50,4 @@ Not authorized:
 
 ## Gate decision
 
-`ALIGNED_CORE`. The existing R1 Operator-Semantic Benchmark remains separate and frozen. Pilot execution may proceed under [`R1_SCOPE.yaml`](../R1_SCOPE.yaml) and [`BENCHMARK_PROTOCOL.md`](../BENCHMARK_PROTOCOL.md).
+`ALIGNED_CORE`. The existing R1 Operator-Semantic Benchmark remains separate and frozen. Pilot execution may proceed under [`R1_SCOPE.yaml`](../R1_SCOPE.yaml) and [`BENCHMARK_PROTOCOL.md`](https://github.com/faransansj/QuTE/tree/archive/cc-nqe-p1-p4.8) (archived).
