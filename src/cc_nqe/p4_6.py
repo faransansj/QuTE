@@ -11,7 +11,7 @@ import torch
 from torch import nn
 
 from cc_nqe import DIM, GATES, N_QUBITS, Gate, apply_gate, circuit_id, circuit_unitary, generate_state, serialize_circuit, sha256, structural_signature
-from cc_nqe_p4_5 import CircuitEncoder, MODEL_SCALES, ScaledCCNQE, atomic_json, operator_fidelity, state_fidelity
+from cc_nqe.p4_5 import CircuitEncoder, MODEL_SCALES, ScaledCCNQE, atomic_json, operator_fidelity, state_fidelity
 
 ROOT=Path("artifacts/cc_nqe_p4_6")
 P45=Path("artifacts/cc_nqe_p4_5")

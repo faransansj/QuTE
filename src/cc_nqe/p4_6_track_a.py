@@ -10,8 +10,8 @@ import numpy as np
 import torch
 
 from cc_nqe import DIM, GATES, GATE_TO_ID, N_QUBITS, Gate, generate_circuit, generate_state, serialize_circuit, simulate
-from cc_nqe_p4_5 import MODEL_SCALES, ScaledCCNQE, atomic_json, parameter_count, state_fidelity, _tensorize_circuit
-from cc_nqe_p4_6 import FACTORIAL_ARMS, ROOT, SCHEMA, SEED, balanced_score, digest, motif_family, motifs, resource_estimate
+from cc_nqe.p4_5 import MODEL_SCALES, ScaledCCNQE, atomic_json, parameter_count, state_fidelity, _tensorize_circuit
+from cc_nqe.p4_6 import FACTORIAL_ARMS, ROOT, SCHEMA, SEED, balanced_score, digest, motif_family, motifs, resource_estimate
 
 TRACK_ROOT = ROOT / "track_a"
 DATA_ROOT = TRACK_ROOT / "datasets"

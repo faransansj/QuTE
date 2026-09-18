@@ -20,9 +20,9 @@ from sklearn.metrics import balanced_accuracy_score, roc_auc_score
 from sklearn.preprocessing import StandardScaler
 
 from cc_nqe import DIM, Gate, circuit_unitary, generate_state
-from cc_nqe_p4_5 import state_fidelity
-from cc_nqe_p4_6 import OperatorModel
-from cc_nqe_p4_6_track_a import _tensorize_circuit
+from cc_nqe.p4_5 import state_fidelity
+from cc_nqe.p4_6 import OperatorModel
+from cc_nqe.p4_6_track_a import _tensorize_circuit
 
 ROOT = Path("artifacts/r1_operator_semantic_benchmark")
 GATE4 = ROOT / "gate4"

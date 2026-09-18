@@ -32,7 +32,7 @@ Four canonical preflight entry points live under `artifacts/r1_operator_semantic
 - `pilot_viability_report.json`
 - `preflight_evidence.json`
 
-Detailed coordinate ledgers remain subordinate to those reports. Core modules: `r1_corpus.py`, `r1_gate4.py` (importing shared `cc_nqe.py` and the CC-NQE operator modules retained as dependencies).
+Detailed coordinate ledgers remain subordinate to those reports. Core modules: `r1_corpus.py`, `r1_gate4.py` (importing the shared `cc_nqe` package under `src/cc_nqe/`, retained as an R1 dependency).
 
 ### M1 / R2 amortized backend (M2 profiling · M3 exact regime · QPU smoke)
 
